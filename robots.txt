@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamadkhanmarwat33.github.io/pak-calculators/sitemap.xml

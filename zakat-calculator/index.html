@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakat Calculator — 2.5% with Nisab (Tola) | Pak Calculators</title>
+<meta name="description" content="Free zakat calculator: 2.5% on cash, gold, silver and business assets minus debts, with nisab explained in tola and grams.">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/zakat-calculator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>Zakat Calculator</h1>
+<p class="lead">Calculate 2.5% zakat on your cash, gold, silver and business assets after debts.</p>
+<div class="tool">
+<div class="row">
+<div><label for="cash">Cash &amp; bank balance (Rs)</label><input id="cash" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div><label for="gold">Value of gold owned (Rs)</label><input id="gold" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+</div>
+<div class="row">
+<div><label for="silver">Value of silver owned (Rs)</label><input id="silver" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div><label for="biz">Business / trade assets (Rs)</label><input id="biz" type="number" min="0" inputmode="numeric" placeholder="stock, receivables etc."></div>
+</div>
+<div class="row">
+<div><label for="other">Other zakatable assets (Rs)</label><input id="other" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+<div><label for="debts">Debts you owe (Rs)</label><input id="debts" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+</div>
+<label for="nisab">Nisab threshold value today (Rs, optional)</label>
+<input id="nisab" type="number" min="0" inputmode="numeric" placeholder="value of 7.5 tola gold or 52.5 tola silver">
+<button class="calc" id="go" type="button">Calculate zakat</button>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<h2>How zakat is calculated</h2>
+<p>Zakat is <strong>2.5%</strong> of your net zakatable wealth held for one lunar year (hawl), provided it reaches the <strong>nisab</strong> — the minimum threshold. The nisab is <strong>7.5 tola (87.48 grams) of gold</strong> or <strong>52.5 tola (612.36 grams) of silver</strong>. Many scholars advise using the silver nisab because it is lower and benefits the poor more; others use gold. Enter today's rupee value of whichever nisab you follow, and the calculator will tell you whether your net wealth reaches it.</p>
+<p>Add cash, bank balances, the current value of gold and silver you own, business stock and money owed to you, then subtract debts you owe. Personal items such as your home, car and household goods are generally not zakatable.</p>
+<div class="note"><strong>Disclaimer:</strong> This calculator applies the standard 2.5% rate for guidance. Zakat rulings can differ by school of thought and personal circumstances (jewellery in regular use, pensions, shares, agricultural produce, etc.). For your personal case, please consult a qualified scholar.</div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the nisab in tola?</summary><p>7.5 tola of gold (87.48 g) or 52.5 tola of silver (612.36 g). If your net zakatable wealth is below the nisab you follow, zakat is not obligatory.</p></details><details><summary>Is zakat due on jewellery?</summary><p>Scholars differ: many hold that gold/silver jewellery is zakatable, while some exempt jewellery in regular personal use. Ask a scholar you trust for your situation.</p></details><details><summary>When is zakat due?</summary><p>After your wealth has remained at or above nisab for one full lunar year. Many people pay in Ramadan, but the due date is based on your own hawl.</p></details></section>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ function v(id){return parseFloat(document.getElementById(id).value)||0;}
+ var assets=v('cash')+v('gold')+v('silver')+v('biz')+v('other');
+ var net=assets-v('debts'),nisab=v('nisab'),out=document.getElementById('out');
+ out.className='result show';
+ var due=net>0&&(nisab===0||net>=nisab);
+ out.innerHTML='<div>Zakat payable (2.5%)</div><div class="big">'+PakCalc.fmtPKR(due?PakCalc.zakat(net):0)+'</div>'+
+ '<table><tr><th>Total zakatable assets</th><td>'+PakCalc.fmtPKR(assets)+'</td></tr>'+
+ '<tr><th>Less debts</th><td>'+PakCalc.fmtPKR(v('debts'))+'</td></tr>'+
+ '<tr><th>Net zakatable wealth</th><td>'+PakCalc.fmtPKR(net)+'</td></tr>'+
+ (nisab?'<tr><th>Nisab threshold entered</th><td>'+PakCalc.fmtPKR(nisab)+' — '+(net>=nisab?'reached':'not reached')+'</td></tr>':'')+
+ '</table><p>'+(nisab&&net<nisab?'Your net wealth is below the nisab entered, so zakat is not obligatory on this basis.':'')+
+ ' Guidance only — consult a qualified scholar for personal cases.</p>';
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>

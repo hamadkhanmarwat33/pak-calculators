@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Bill Estimator Pakistan | Pak Calculators</title>
+<meta name="description" content="Estimate your Pakistan electricity bill from units consumed and your per-unit rate, with fixed charges and taxes breakdown. Clearly labelled estimate.">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/electricity-bill-estimator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>Electricity Bill Estimator (Pakistan)</h1>
+<p class="lead">Estimate your electricity bill from the units you consumed and the per-unit rate on your last bill.</p>
+<div class="tool">
+<div class="row">
+<div><label for="units">Units consumed (kWh)</label><input id="units" type="number" min="0" inputmode="decimal" placeholder="e.g. 300"></div>
+<div><label for="rate">Per-unit rate (Rs)</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="from your last bill"></div>
+</div>
+<div class="row">
+<div><label for="fixed">Fixed charges (Rs, optional)</label><input id="fixed" type="number" min="0" inputmode="decimal" placeholder="meter rent etc."></div>
+<div><label for="taxpct">Taxes &amp; surcharges (% , optional)</label><input id="taxpct" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 17"></div>
+</div>
+<button class="calc" id="go" type="button">Estimate bill</button>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<h2>How to use — and where to find your rate</h2>
+<p>Pakistani electricity tariffs are slab-based and change with fuel price adjustments, so no single rate is correct for everyone. The safest estimate uses <em>your own</em> last bill: divide the energy charges on it by the units consumed to get your effective per-unit rate, enter that rate here with this month's units, and add the fixed charges and tax percentage shown on your bill. The breakdown shows energy cost, fixed charges, taxes and the estimated total.</p>
+<div class="note"><strong>Estimate only:</strong> actual bills depend on your distribution company (LESCO, K-Electric, IESCO, etc.), tariff category (protected/non-protected, lifeline), slab thresholds, fuel cost adjustment, quarterly adjustments, GST, electricity duty, TV fee and arrears. This tool does not use a built-in tariff, so it never presents a stale rate as exact. Always compare with your official bill.</div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I find units consumed?</summary><p>Your bill shows current and previous meter readings; units consumed is the difference, and it is also printed directly on the bill.</p></details><details><summary>Why is my estimate different from my real bill?</summary><p>Slab pricing means the per-unit rate rises as you cross thresholds, and fuel adjustments and taxes change month to month. Using your effective rate from last month gives a close estimate, not an exact bill.</p></details><details><summary>What are protected and lifeline consumers?</summary><p>Domestic consumers with low monthly usage can qualify for cheaper protected/lifeline categories under NEPRA-approved tariffs. Your category is printed on your bill — use the rate from your own bill for the best estimate.</p></details></section>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ var u=parseFloat(document.getElementById('units').value)||0,r=parseFloat(document.getElementById('rate').value)||0;
+ var f=parseFloat(document.getElementById('fixed').value)||0,t=parseFloat(document.getElementById('taxpct').value)||0;
+ var out=document.getElementById('out');
+ if(u<=0||r<=0){out.className='result show';out.innerHTML='Please enter units consumed and your per-unit rate.';return;}
+ var b=PakCalc.electricityBill(u,r,f,t);
+ out.className='result show';
+ out.innerHTML='<div>Estimated total bill</div><div class="big">'+PakCalc.fmtPKR(b.total)+'</div>'+
+ '<table><tr><th>Energy charges ('+u+' units × Rs '+r+')</th><td>'+PakCalc.fmtPKR(b.energy)+'</td></tr>'+
+ '<tr><th>Fixed charges</th><td>'+PakCalc.fmtPKR(b.fixed)+'</td></tr>'+
+ '<tr><th>Subtotal</th><td>'+PakCalc.fmtPKR(b.subtotal)+'</td></tr>'+
+ '<tr><th>Taxes &amp; surcharges ('+t+'%)</th><td>'+PakCalc.fmtPKR(b.tax)+'</td></tr></table>'+
+ '<p>Estimate only — your official bill may differ.</p>';
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>

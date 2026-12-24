@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Converter — Tola, Marla, Kanal, Acre | Pak Calculators</title>
+<meta name="description" content="Convert Pakistani units: tola to gram/kg, marla to kanal/acre/square feet. Free, instant unit converter for Pakistan.">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/unit-converter/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>Unit Converter — Tola, Gram, Marla, Kanal, Acre</h1>
+<p class="lead">Convert Pakistani weight and land units instantly.</p>
+<div class="tool">
+<h2 style="margin-top:0">Weight — tola / gram / kilogram / maund</h2>
+<div class="row">
+<div><label for="wv">Value</label><input id="wv" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 7.5"></div>
+<div><label for="wf">From</label><select id="wf"><option value="tola">Tola</option><option value="gram">Gram</option><option value="kilogram">Kilogram</option><option value="maund">Maund</option></select></div>
+</div>
+<button class="calc" id="wgo" type="button">Convert weight</button>
+<div class="result" id="wout" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h2 style="margin-top:0">Land — marla / kanal / acre</h2>
+<div class="row">
+<div><label for="lv">Value</label><input id="lv" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"></div>
+<div><label for="lf">From</label><select id="lf"><option value="marla">Marla</option><option value="kanal">Kanal</option><option value="acre">Acre</option><option value="sqft">Square feet</option><option value="sqyard">Square yards</option></select></div>
+</div>
+<button class="calc" id="lgo" type="button">Convert land</button>
+<div class="result" id="lout" aria-live="polite"></div>
+</div>
+<h2>Conversion factors used</h2>
+<table><thead><tr><th>Unit</th><th>Equals</th></tr></thead><tbody>
+<tr><td>1 tola</td><td>11.664 grams</td></tr>
+<tr><td>1 maund</td><td>37.3248 kg (traditional maund of 40 seer; note some markets use a metric 40 kg maund)</td></tr>
+<tr><td>1 marla</td><td>272.25 sq ft (30.25 sq yards)</td></tr>
+<tr><td>1 kanal</td><td>20 marla = 5,445 sq ft</td></tr>
+<tr><td>1 acre</td><td>8 kanal = 43,560 sq ft</td></tr>
+</tbody></table>
+<p>Note: marla size can vary by region and old records (some areas historically used different standards). For property transactions, always verify with official land records (fard) and a licensed surveyor.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How many grams in one tola?</summary><p>One tola is 11.664 grams. So 7.5 tola of gold (the zakat nisab) is 87.48 grams.</p></details><details><summary>How many marla in one kanal?</summary><p>One kanal equals 20 marla, and one acre equals 8 kanal (160 marla).</p></details><details><summary>How many square feet is a 10-marla plot?</summary><p>10 × 272.25 = 2,722.5 sq ft, using the standard marla of 272.25 sq ft.</p></details></section>
+<script>
+function conv(group,val,from,labels){
+ var html='<table>';
+ for(var u in labels){if(u!==from)html+='<tr><th>'+labels[u]+'</th><td>'+PakCalc.convert(val,from,u,group).toLocaleString(undefined,{maximumFractionDigits:4})+'</td></tr>';}
+ return html+'</table>';
+}
+document.getElementById('wgo').addEventListener('click',function(){
+ var v=parseFloat(document.getElementById('wv').value),f=document.getElementById('wf').value,out=document.getElementById('wout');
+ if(isNaN(v)){out.className='result show';out.innerHTML='Please enter a value.';return;}
+ out.className='result show';
+ out.innerHTML='<div class="big">'+v+' '+f+'</div>'+conv('weight',v,f,{tola:'Tola',gram:'Grams',kilogram:'Kilograms',maund:'Maund'});
+});
+document.getElementById('lgo').addEventListener('click',function(){
+ var v=parseFloat(document.getElementById('lv').value),f=document.getElementById('lf').value,out=document.getElementById('lout');
+ if(isNaN(v)){out.className='result show';out.innerHTML='Please enter a value.';return;}
+ out.className='result show';
+ out.innerHTML='<div class="big">'+v+' '+f+'</div>'+conv('land',v,f,{marla:'Marla',kanal:'Kanal',acre:'Acre',sqft:'Square feet',sqyard:'Square yards'});
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>

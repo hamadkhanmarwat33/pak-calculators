@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marks Percentage Calculator | Pak Calculators</title>
+<meta name="description" content="Calculate percentage and grade from obtained and total marks, subject by subject. Free marks percentage calculator for Pakistani students.">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/marks-percentage-calculator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>Marks / Percentage Calculator</h1>
+<p class="lead">Calculate your percentage and grade from obtained and total marks — for one subject or many.</p>
+<div class="tool">
+<div id="rows"></div>
+<button class="ghost" id="add" type="button">+ Add subject</button><br>
+<button class="calc" id="go" type="button">Calculate percentage</button>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<h2>How to use</h2>
+<p>Enter each subject's obtained and total marks, adding a row per subject. The calculator adds everything up and shows your overall percentage using the standard formula: <strong>percentage = (obtained ÷ total) × 100</strong>.</p>
+<h2>Grade bands used here</h2>
+<p>The grade shown uses a common convention (A+ ≥ 90%, A ≥ 80%, B ≥ 70%, C ≥ 60%, D ≥ 50%, E ≥ 40%, F below 40%). Boards and universities in Pakistan use their own grading schemes, so treat the letter grade as a guide and check your institution's official scale.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How is percentage calculated?</summary><p>Divide obtained marks by total marks and multiply by 100. For example, 425 out of 500 is 85%.</p></details><details><summary>Can I calculate for a single subject?</summary><p>Yes — just fill one row and leave the rest empty or remove them.</p></details><details><summary>Does this match my board's grade?</summary><p>Not always. BISE boards, universities and schools set their own grade boundaries; the bands here are a widely used convention only.</p></details></section>
+<script>
+var rows=document.getElementById('rows');
+function addRow(name){var d=document.createElement('div');d.className='subrow';
+ d.innerHTML='<div><label>Subject</label><input class="sn" type="text" placeholder="'+(name||'Subject')+'"></div>'+
+ '<div><label>Obtained</label><input class="so" type="number" min="0" inputmode="decimal"></div>'+
+ '<div><label>Total</label><input class="st" type="number" min="0" inputmode="decimal"></div>'+
+ '<button class="del" type="button" aria-label="Remove subject">✕</button>';
+ d.querySelector('.del').addEventListener('click',function(){d.remove();});
+ rows.appendChild(d);}
+addRow('English');addRow('Mathematics');addRow('Science');
+document.getElementById('add').addEventListener('click',function(){addRow();});
+document.getElementById('go').addEventListener('click',function(){
+ var obt=0,tot=0,lines='';
+ rows.querySelectorAll('.subrow').forEach(function(r){
+   var o=parseFloat(r.querySelector('.so').value),t=parseFloat(r.querySelector('.st').value);
+   var n=r.querySelector('.sn').value||'Subject';
+   if(t>0&&!isNaN(o)){obt+=o;tot+=t;lines+='<tr><th>'+n+'</th><td>'+o+' / '+t+' = '+PakCalc.percentage(o,t).toFixed(2)+'% ('+PakCalc.gradeBand(PakCalc.percentage(o,t))+')</td></tr>';}
+ });
+ var out=document.getElementById('out');
+ if(tot<=0){out.className='result show';out.innerHTML='Please enter obtained and total marks.';return;}
+ var pct=PakCalc.percentage(obt,tot);
+ out.className='result show';
+ out.innerHTML='<div>Overall percentage</div><div class="big">'+pct.toFixed(2)+'% — Grade '+PakCalc.gradeBand(pct)+'</div>'+
+ '<table><tr><th>Total obtained</th><td>'+obt+' / '+tot+'</td></tr>'+lines+'</table>'+
+ '<p>Grade bands are a common convention; your board/university scale may differ.</p>';
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA Calculator & CGPA to Percentage | Pak Calculators</title>
+<meta name="description" content="Free CGPA calculator: weighted average from credit hours and grade points, plus CGPA to percentage conversion (common CGPA × 25 convention).">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/cgpa-calculator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>CGPA Calculator</h1>
+<p class="lead">Calculate your GPA/CGPA from credit hours and grade points, and convert CGPA to percentage.</p>
+<div class="tool">
+<div id="rows"></div>
+<button class="ghost" id="add" type="button">+ Add course</button><br>
+<button class="calc" id="go" type="button">Calculate CGPA</button>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<div class="tool">
+<h2 style="margin-top:0">CGPA to percentage</h2>
+<label for="cg">Your CGPA (4.0 scale)</label>
+<input id="cg" type="number" min="0" max="4" step="0.01" inputmode="decimal" placeholder="e.g. 3.50">
+<button class="calc" id="go2" type="button">Convert</button>
+<div class="result" id="out2" aria-live="polite"></div>
+</div>
+<h2>How CGPA is calculated</h2>
+<p>CGPA is a credit-hour-weighted average: multiply each course's grade points by its credit hours, add them all, and divide by the total credit hours. A 3-credit course therefore counts three times as much as a 1-credit lab. Typical grade points on a 4.0 scale are A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0 — enter the exact points your university awards (for example 3.7 for A− where that scale is used).</p>
+<p>The percentage conversion uses the common convention <strong>percentage = CGPA × 25</strong> (so 3.5 ≈ 87.5%). Universities vary — some use different formulas — so confirm with your institution before using a converted percentage on an application.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What grade points should I enter?</summary><p>Use your university's official grade-point table. If your transcript already lists grade points per course, copy those values.</p></details><details><summary>Can I calculate a single semester GPA?</summary><p>Yes — enter only that semester's courses. For overall CGPA, enter all courses from all semesters.</p></details><details><summary>Is CGPA × 25 official?</summary><p>It is a common convention, not a universal rule. HEC-recognised universities may publish their own conversion; always check yours.</p></details></section>
+<script>
+var rows=document.getElementById('rows');
+function addRow(){var d=document.createElement('div');d.className='subrow';
+ d.innerHTML='<div><label>Course</label><input class="cn" type="text" placeholder="Course name"></div>'+
+ '<div><label>Credit hours</label><input class="ch" type="number" min="0" step="0.5" inputmode="decimal"></div>'+
+ '<div><label>Grade points</label><input class="gp" type="number" min="0" max="4" step="0.01" inputmode="decimal" placeholder="0–4"></div>'+
+ '<button class="del" type="button" aria-label="Remove course">✕</button>';
+ d.querySelector('.del').addEventListener('click',function(){d.remove();});
+ rows.appendChild(d);}
+addRow();addRow();addRow();addRow();
+document.getElementById('add').addEventListener('click',addRow);
+document.getElementById('go').addEventListener('click',function(){
+ var courses=[],hrs=0;
+ rows.querySelectorAll('.subrow').forEach(function(r){
+   var ch=parseFloat(r.querySelector('.ch').value),gp=parseFloat(r.querySelector('.gp').value);
+   if(ch>0&&!isNaN(gp)){courses.push({creditHours:ch,gradePoint:gp});hrs+=ch;}
+ });
+ var out=document.getElementById('out');
+ if(!courses.length){out.className='result show';out.innerHTML='Please enter credit hours and grade points.';return;}
+ var c=PakCalc.cgpa(courses);
+ out.className='result show';
+ out.innerHTML='<div>Your CGPA</div><div class="big">'+c.toFixed(2)+' / 4.00</div>'+
+ '<table><tr><th>Total credit hours</th><td>'+hrs+'</td></tr>'+
+ '<tr><th>Approximate percentage (CGPA × 25)</th><td>'+PakCalc.cgpaToPercentage(c).toFixed(2)+'%</td></tr></table>'+
+ '<p>Percentage conversion is a common convention and varies by university.</p>';
+});
+document.getElementById('go2').addEventListener('click',function(){
+ var v=parseFloat(document.getElementById('cg').value),out=document.getElementById('out2');
+ if(isNaN(v)||v<0||v>4){out.className='result show';out.innerHTML='Please enter a CGPA between 0 and 4.';return;}
+ out.className='result show';
+ out.innerHTML='<div>Approximate percentage</div><div class="big">'+PakCalc.cgpaToPercentage(v).toFixed(2)+'%</div><p>Using the common CGPA × 25 convention; your university may differ.</p>';
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>

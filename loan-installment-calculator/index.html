@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Installment (EMI) Calculator Pakistan | Pak Calculators</title>
+<meta name="description" content="Free loan calculator for Pakistan: monthly installment (EMI), total interest and total repayment using the standard amortisation formula.">
+<link rel="canonical" href="https://hamadkhanmarwat33.github.io/pak-calculators/loan-installment-calculator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/common.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="../">Pak <span>Calculators</span></a>
+<nav aria-label="Main">
+<a href="../">Home</a><a href="../salary-tax-calculator/">Salary Tax</a><a href="../zakat-calculator/">Zakat</a><a href="../cgpa-calculator/">CGPA</a><a href="../about/">About</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+</nav></div></header>
+<main><div class="wrap">
+<h1>Loan / Installment Calculator</h1>
+<p class="lead">Calculate the monthly installment (EMI), total interest and total repayment for a loan.</p>
+<div class="tool">
+<div class="row">
+<div><label for="principal">Loan amount (Rs)</label><input id="principal" type="number" min="0" inputmode="numeric" placeholder="e.g. 1000000"></div>
+<div><label for="rate">Annual interest / profit rate (%)</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 18"></div>
+</div>
+<label for="months">Repayment period (months)</label>
+<input id="months" type="number" min="1" inputmode="numeric" placeholder="e.g. 36">
+<button class="calc" id="go" type="button">Calculate installment</button>
+<div class="result" id="out" aria-live="polite"></div>
+</div>
+<h2>Formula used</h2>
+<p>This calculator uses the standard amortisation (reducing-balance) formula:</p>
+<p><strong>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</strong></p>
+<p>where <em>P</em> is the loan amount, <em>r</em> is the monthly rate (annual rate ÷ 12 ÷ 100) and <em>n</em> is the number of monthly installments. Each month, interest is charged on the remaining balance, so early installments carry more interest and later ones repay more principal.</p>
+<div class="note"><strong>Note:</strong> Banks may add processing fees, insurance and taxes, and Islamic financing uses profit-based structures that can differ. Use this as an estimate and confirm the exact installment with your bank before signing.</div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What does EMI mean?</summary><p>EMI is the Equated Monthly Installment — the fixed amount you pay each month until the loan is repaid.</p></details><details><summary>Does a longer period reduce my installment?</summary><p>Yes, spreading repayment over more months lowers each installment but increases the total interest you pay overall.</p></details><details><summary>What if the rate is 0%?</summary><p>The calculator simply divides the loan amount by the number of months.</p></details></section>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+ var p=parseFloat(document.getElementById('principal').value)||0;
+ var rate=parseFloat(document.getElementById('rate').value)||0;
+ var n=parseInt(document.getElementById('months').value)||0;
+ var out=document.getElementById('out');
+ if(p<=0||n<=0){out.className='result show';out.innerHTML='Please enter a loan amount and period in months.';return;}
+ var r=PakCalc.emi(p,rate,n);
+ out.className='result show';
+ out.innerHTML='<div>Monthly installment</div><div class="big">'+PakCalc.fmtPKR(r.monthly)+'</div>'+
+ '<table><tr><th>Loan amount</th><td>'+PakCalc.fmtPKR(p)+'</td></tr>'+
+ '<tr><th>Total interest / profit</th><td>'+PakCalc.fmtPKR(r.totalInterest)+'</td></tr>'+
+ '<tr><th>Total repayment ('+n+' months)</th><td>'+PakCalc.fmtPKR(r.totalPayment)+'</td></tr></table>'+
+ '<p>Estimate only — confirm fees and exact terms with your bank.</p>';
+});
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fcols">
+<div><h3>Pak Calculators</h3><p>Free Pakistan-focused calculators. Everything runs in your browser — no sign-up, no data leaves your device.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="../salary-tax-calculator/">Salary / Income Tax Calculator</a></li><li><a href="../electricity-bill-estimator/">Electricity Bill Estimator</a></li><li><a href="../marks-percentage-calculator/">Marks / Percentage Calculator</a></li><li><a href="../cgpa-calculator/">CGPA Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../age-calculator/">Age Calculator</a></li><li><a href="../loan-installment-calculator/">Loan / Installment Calculator</a></li><li><a href="../unit-converter/">Unit Converter (Tola, Marla, Kanal)</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="../about/">About</a></li><li><a href="../privacy/">Privacy Policy</a></li><li><a href="../terms/">Terms of Use</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+<div><h3>More free tools</h3><ul><li><a href="https://docutools-pdf.pages.dev/" rel="noopener">DocuTools</a></li><li><a href="https://creator-utility-lab.pages.dev/" rel="noopener">Creator Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/pakistan-exam-hub/" rel="noopener">Pakistan Exam Hub</a></li><li><a href="https://thehealthfilesofficial.wordpress.com/" rel="noopener">The Health Files</a></li><li><a href="https://hamadkhanmarwat33.github.io/image-utility-lab/" rel="noopener">Image Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/text-utility-lab/" rel="noopener">Text Utility Lab</a></li><li><a href="https://hamadkhanmarwat33.github.io/health-calc-lab/" rel="noopener">Health Calc Lab</a></li></ul></div>
+</div>
+<p style="margin-top:22px">© 2026 Pak Calculators. Results are estimates for guidance only — always verify with the official source (FBR, your university, your electricity provider, or a qualified scholar/adviser).</p>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+</body>
+</html>
